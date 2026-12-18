@@ -1,7 +1,13 @@
 import { siteConfig } from "../../data/config.js";
 
-/** Optional: set `VITE_ROBOTICS_WEB3FORMS_KEY` to give the robotics form its own inbox. */
-const roboticsFormKey = String(import.meta.env?.VITE_ROBOTICS_WEB3FORMS_KEY ?? "").trim();
+/**
+ * Web3Forms access key for the robotics contact form, registered to the robotics
+ * inbox (gaurav.des.717@gmail.com). Public by design, like every Web3Forms key.
+ * `VITE_ROBOTICS_WEB3FORMS_KEY` overrides it without editing this file.
+ */
+const ROBOTICS_FORM_KEY = "a7c2d593-df78-4469-88dd-4699fe6613b8";
+const roboticsFormKey =
+  String(import.meta.env?.VITE_ROBOTICS_WEB3FORMS_KEY ?? "").trim() || ROBOTICS_FORM_KEY;
 
 /**
  * Robotics-portfolio identity and copy.
@@ -19,7 +25,7 @@ export const roboticsProfile = {
 
   githubUser: siteConfig.github,
   email: "gaurav.des.717@gmail.com",
-  web3formsKey: roboticsFormKey || siteConfig.web3formsKey,
+  web3formsKey: roboticsFormKey,
 
   /**
    * Résumé download. Only set this to a robotics-specific résumé file once one
