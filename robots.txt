@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dgkans.github.io/gdtech-portfolio/sitemap.xml

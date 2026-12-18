@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Gaurav Desai</title>
+    <style>
+      :root { color-scheme: dark light; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Inter, system-ui, -apple-system, sans-serif; background: #07090c; color: #e8edf3; }
+      @media (prefers-color-scheme: light) { body { background: #f6f8fa; color: #0b1220; } p { color: #475569 !important; } }
+      main { padding: 2rem; max-width: 32rem; }
+      h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+      p { color: #a3b0c2; line-height: 1.6; }
+      a { display: inline-block; margin: 0.5rem 0.75rem 0 0; color: #22d3ee; }
+      @media (prefers-color-scheme: light) { a { color: #0e7490; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>This page doesn't exist.</p>
+      <a id="home-link" href="/gdtech-portfolio/">Go to the homepage</a>
+    </main>
+    <script>
+      // Broken links under /robotics/ stay inside the robotics portfolio.
+      if (location.pathname.indexOf("/gdtech-portfolio/robotics") === 0) {
+        var a = document.getElementById("home-link");
+        a.href = "/gdtech-portfolio/robotics/";
+      }
+    </script>
+  </body>
+</html>
