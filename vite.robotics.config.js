@@ -22,7 +22,7 @@ import tailwindcss from "@tailwindcss/vite";
  */
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = resolve(ROOT, "robotics");
-const SITE_URL = (process.env.ROBOTICS_SITE_URL || "https://gaurav-robotics.brlakofacile.workers.dev").replace(/\/+$/, "");
+const SITE_URL = (process.env.ROBOTICS_SITE_URL || "https://robotics.gdrobot.workers.dev").replace(/\/+$/, "");
 
 function projectSlugs() {
   const dir = resolve(SITE_ROOT, "projects");
