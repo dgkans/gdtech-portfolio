@@ -22,12 +22,5 @@
       <p>This page doesn't exist.</p>
       <a id="home-link" href="/gdtech-portfolio/">Go to the homepage</a>
     </main>
-    <script>
-      // Broken links under /robotics/ stay inside the robotics portfolio.
-      if (location.pathname.indexOf("/gdtech-portfolio/robotics") === 0) {
-        var a = document.getElementById("home-link");
-        a.href = "/gdtech-portfolio/robotics/";
-      }
-    </script>
   </body>
 </html>
