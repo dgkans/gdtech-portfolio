@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 /**
- * Standalone build of the robotics portfolio (deployed to Cloudflare Pages,
+ * Standalone build of the robotics portfolio (deployed to Cloudflare Workers static assets, see wrangler.jsonc,
  * separately from the software portfolio on GitHub Pages).
  *
  *   npm run dev:robotics      → http://localhost:5174/
@@ -18,11 +18,11 @@ import tailwindcss from "@tailwindcss/vite";
  *
  * The public URL is used for canonical / Open Graph tags, robots.txt and the
  * sitemap. Override it with the ROBOTICS_SITE_URL environment variable (e.g. in
- * the Cloudflare Pages build settings) if the site lives somewhere else.
+ * the Cloudflare build variables) if the site lives somewhere else.
  */
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = resolve(ROOT, "robotics");
-const SITE_URL = (process.env.ROBOTICS_SITE_URL || "https://gaurav-robotics.pages.dev").replace(/\/+$/, "");
+const SITE_URL = (process.env.ROBOTICS_SITE_URL || "https://gaurav-robotics.brlakofacile.workers.dev").replace(/\/+$/, "");
 
 function projectSlugs() {
   const dir = resolve(SITE_ROOT, "projects");

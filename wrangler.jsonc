@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static-assets deployment of the robotics portfolio.
+  // Build: `npm run build:robotics` (writes dist-robotics/), then `npx wrangler deploy`.
+  // The Worker name must match the project name in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gaurav-robotics",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist-robotics",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
