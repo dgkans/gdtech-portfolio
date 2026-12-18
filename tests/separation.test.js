@@ -66,3 +66,10 @@ test("every robotics page is a robotics entry point", () => {
     assert.match(read(p), /src\/robotics\//, `${rel(p)} should load the robotics app`);
   }
 });
+
+test("robotics pages link to project repositories, never to the GitHub profile", () => {
+  // A profile URL is github.com/<user> with nothing after it; repo links carry a repo name.
+  const PROFILE = /github\.com\/(\$\{[^}]+\}|[\w-]+)\/?(["'`)\s]|$)|\b(P|roboticsProfile)\.github\b(?!User)/m;
+  const offenders = roboticsFiles.filter((p) => PROFILE.test(read(p))).map(rel);
+  assert.deepEqual(offenders, []);
+});

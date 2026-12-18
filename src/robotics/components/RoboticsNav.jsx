@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { FaGithub } from "react-icons/fa";
 import { ThemeToggle } from "../../components/ThemeToggle";
 import { routes } from "../../lib/paths.js";
-import { roboticsProfile } from "../data/roboticsProfile.js";
 
 const SECTIONS = [
   { id: "projects", label: "Projects" },
@@ -68,15 +66,6 @@ export const RoboticsNav = ({ onHome = true }) => {
               </a>
             ))}
           </nav>
-          <a
-            href={roboticsProfile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Gaurav Desai on GitHub"
-            className="r-focus inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent/50 hover:text-fg"
-          >
-            <FaGithub className="h-[18px] w-[18px]" aria-hidden />
-          </a>
           <ThemeToggle className="max-sm:hidden" />
           <button
             ref={buttonRef}

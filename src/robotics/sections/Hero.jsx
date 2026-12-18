@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { buttonCls } from "../components/styles.js";
-import { FaGithub } from "react-icons/fa";
 import { roboticsProfile as P } from "../data/roboticsProfile.js";
 import { roboticsMedia } from "../data/roboticsMedia.js";
 import { MediaVideo } from "../components/Media.jsx";
@@ -54,10 +53,6 @@ export const Hero = () => (
           <a href="#projects" className={buttonCls.primary}>
             Explore Projects
             <span aria-hidden="true">↓</span>
-          </a>
-          <a href={P.github} target="_blank" rel="noopener noreferrer" className={buttonCls.secondary}>
-            <FaGithub aria-hidden className="h-4 w-4" />
-            View GitHub
           </a>
           <a href="#contact" className={buttonCls.secondary}>
             Contact Me

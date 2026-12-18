@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { FaGithub } from "react-icons/fa";
 import { roboticsProfile as P } from "../data/roboticsProfile.js";
 import { copyText, submitContactForm } from "../../lib/contact";
 
@@ -65,9 +64,6 @@ export const Contact = () => {
             <button type="button" onClick={copyEmail} className={`${linkCls} cursor-pointer`} aria-label={`Copy email address ${P.email}`}>
               {copied ? "✓ Copied" : "Copy email"}
             </button>
-            <a href={P.github} target="_blank" rel="noopener noreferrer" className={linkCls}>
-              <FaGithub aria-hidden className="h-4 w-4" /> GitHub
-            </a>
           </div>
           <p className="mt-6 font-mono text-xs text-subtle">{P.email}</p>
         </div>

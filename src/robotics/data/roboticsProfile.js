@@ -2,7 +2,7 @@ import { siteConfig } from "../../data/config.js";
 
 /**
  * Robotics-portfolio identity and copy. Contact channels come from the shared
- * `siteConfig` so both portfolios always point at the same inbox/profiles.
+ * `siteConfig` so both portfolios always point at the same inbox.
  */
 export const roboticsProfile = {
   name: "Gaurav Desai",
@@ -11,7 +11,6 @@ export const roboticsProfile = {
   intro:
     "I build robotics software for perception, motion planning, and control using C++ and Python. My work explores 3D sensor fusion, robotic manipulation, collision-aware planning, and physics-based simulation.",
 
-  github: `https://github.com/${siteConfig.github}`,
   githubUser: siteConfig.github,
   email: siteConfig.email,
   web3formsKey: siteConfig.web3formsKey,
