@@ -73,3 +73,11 @@ test("robotics pages link to project repositories, never to the GitHub profile",
   const offenders = roboticsFiles.filter((p) => PROFILE.test(read(p))).map(rel);
   assert.deepEqual(offenders, []);
 });
+
+test("the robotics site never displays an email address", () => {
+  const offenders = roboticsFiles
+    .filter((p) => !p.endsWith("roboticsProfile.js")) // the one place the address is stored
+    .filter((p) => /mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}|\b(P|roboticsProfile|siteConfig)\.email\b/i.test(read(p).replaceAll("you@company.com", "")))
+    .map(rel);
+  assert.deepEqual(offenders, []);
+});

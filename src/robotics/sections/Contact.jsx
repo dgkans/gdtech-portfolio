@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { roboticsProfile as P } from "../data/roboticsProfile.js";
-import { copyText, submitContactForm } from "../../lib/contact";
+import { submitContactForm } from "../../lib/contact";
 
 const inputCls =
   "r-focus w-full rounded-lg border border-line bg-surface-2/60 px-3.5 py-2.5 text-sm text-fg placeholder:text-subtle transition focus:border-accent";
@@ -8,17 +8,6 @@ const inputCls =
 export const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState({ kind: "idle", message: "" });
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = async () => {
-    try {
-      await copyText(P.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch (err) {
-      console.error("Clipboard copy failed:", err);
-    }
-  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -38,15 +27,13 @@ export const Contact = () => {
         kind: "error",
         message:
           err?.code === "not_configured"
-            ? "The contact form isn't configured. Please email me directly."
-            : `Couldn't send the message${err?.message ? ` (${err.message})` : ""}. Please email me directly.`,
+            ? "The contact form isn't available right now. Please try again later."
+            : `Couldn't send the message${err?.message ? ` (${err.message})` : ""}. Please try again in a few minutes.`,
       });
     }
   };
 
   const sending = status.kind === "sending";
-  const linkCls =
-    "r-focus inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-fg transition hover:border-accent/60";
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 border-t border-line py-20 sm:py-24">
@@ -57,15 +44,9 @@ export const Contact = () => {
             {P.contact.heading}
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted">{P.contact.body}</p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            <a href={`mailto:${P.email}`} className={linkCls}>
-              <span aria-hidden="true">✉</span> Email
-            </a>
-            <button type="button" onClick={copyEmail} className={`${linkCls} cursor-pointer`} aria-label={`Copy email address ${P.email}`}>
-              {copied ? "✓ Copied" : "Copy email"}
-            </button>
-          </div>
-          <p className="mt-6 font-mono text-xs text-subtle">{P.email}</p>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-subtle">
+            Send a message with the form and I'll reply to the email address you leave.
+          </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-describedby="contact-status">

@@ -56,7 +56,7 @@ export function buildRoboticsCorpus() {
   push({
     section: "Contact",
     title: "Contact",
-    text: `Contact, email, hire, reach out, opportunities: ${roboticsProfile.contact.body} Email ${roboticsProfile.email}. The contact form on this page goes straight to his inbox.`,
+    text: `Contact, email, hire, reach out, opportunities: ${roboticsProfile.contact.body} The best way to reach him is the contact form on this page; he replies to the email address you leave there.`,
     link: home("contact"),
   });
   for (const ed of roboticsProfile.education) {

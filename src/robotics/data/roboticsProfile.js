@@ -1,8 +1,14 @@
 import { siteConfig } from "../../data/config.js";
 
+/** Optional: set `VITE_ROBOTICS_WEB3FORMS_KEY` to give the robotics form its own inbox. */
+const roboticsFormKey = String(import.meta.env?.VITE_ROBOTICS_WEB3FORMS_KEY ?? "").trim();
+
 /**
- * Robotics-portfolio identity and copy. Contact channels come from the shared
- * `siteConfig` so both portfolios always point at the same inbox.
+ * Robotics-portfolio identity and copy.
+ *
+ * `email` is the robotics contact address. It is deliberately never rendered:
+ * visitors reach out through the contact form, and Web3Forms delivers each
+ * message to the inbox that `web3formsKey` was created for.
  */
 export const roboticsProfile = {
   name: "Gaurav Desai",
@@ -12,8 +18,8 @@ export const roboticsProfile = {
     "I build robotics software for perception, motion planning, and control using C++ and Python. My work explores 3D sensor fusion, robotic manipulation, collision-aware planning, and physics-based simulation.",
 
   githubUser: siteConfig.github,
-  email: siteConfig.email,
-  web3formsKey: siteConfig.web3formsKey,
+  email: "gaurav.des.717@gmail.com",
+  web3formsKey: roboticsFormKey || siteConfig.web3formsKey,
 
   /**
    * Résumé download. Only set this to a robotics-specific résumé file once one
