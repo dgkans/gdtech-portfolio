@@ -88,6 +88,8 @@ import {
   SiOpensearch,
   SiModelcontextprotocol,
   SiJson,
+  SiRender,
+  SiCloudflarepages,
 } from "react-icons/si";
 import { FaMicrosoft, FaJava, FaAws } from "react-icons/fa";
 import { VscAzure } from "react-icons/vsc";
@@ -195,6 +197,8 @@ export const skillIconMap = {
   Celery: { Icon: SiCelery, color: "#37814A" },
   "AWS (EC2, S3, RDS, EKS, IAM, CloudWatch)": { Icon: FaAws, color: "#FF9900" },
   "Docker Compose": { Icon: SiDocker, color: "#2496ED" },
+  Render: { Icon: SiRender, color: "#FFFFFF" },
+  "Cloudflare Pages": { Icon: SiCloudflarepages, color: "#F38020" },
   Helm: { Icon: SiHelm, color: "#0F1689" },
   Terraform: { Icon: SiTerraform, color: "#844FBA" },
   "GitHub Actions": { Icon: SiGithubactions, color: "#2088FF" },

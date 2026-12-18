@@ -49,17 +49,19 @@ export const siteConfig = {
     TradeGuard: {
       displayName: "TradeGuard — Safety Gateway for AI Trading Agents",
       tagline:
-        "Checks every order an AI trading agent tries to place against your limits, what you actually asked for, and prompt-injected instructions, then allows, blocks or holds it for your approval, with a full audit log. Paper trading only.",
-      tags: ["AI/ML", "Full-stack"],
+        "MCP gateway that checks every AI trading agent's tool call against risk limits, prompt-injection taint, and the user's intent, with human approval for large orders, a 900-run evaluation harness, and a live paper-trading desk.",
+      tags: ["AI/ML", "Agentic AI", "Full-stack"],
       stack: [
         "Python",
-        "FastAPI",
         "LangGraph",
         "MCP",
+        "FastAPI",
         "PostgreSQL",
-        "OpenTelemetry",
         "React",
         "TypeScript",
+        "OpenTelemetry",
+        "Docker",
+        "GitHub Actions",
       ],
       live: "https://tradeguard-4c9.pages.dev",
     },
@@ -93,7 +95,7 @@ export const siteConfig = {
         "Cloudinary",
         "Quill",
       ],
-      live: "https://blog-space-git-development-dgkans-projects.vercel.app/",
+      live: "https://blog-space-nine-iota.vercel.app/",
     },
     AetherVaultBlockchain: {
       displayName: "AetherVault — NFT Auction DApp",

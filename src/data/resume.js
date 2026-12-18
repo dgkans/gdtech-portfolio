@@ -112,6 +112,12 @@ export const resume = {
 
   projects: [
     {
+      name: "TradeGuard",
+      url: "https://github.com/dgkans/TradeGuard",
+      summary:
+        "Safety gateway for AI trading agents: an MCP gateway that checks every LangGraph agent tool call (schema, risk limits, prompt-injection taint, intent alignment, human approval), with a 900-run evaluation harness and a live multi-user paper-trading desk on live Finnhub prices.",
+    },
+    {
       name: "Transforming Real Estate with AI",
       url: "https://github.com/dgkans/AI_Realestate",
       summary:
@@ -247,6 +253,7 @@ export const skillGroups = [
     title: "Databases",
     items: [
       "PostgreSQL",
+      "Neon",
       "SQL Server",
       "MySQL",
       "MongoDB",
@@ -286,6 +293,8 @@ export const skillGroups = [
       "Firebase",
       "Docker",
       "Docker Compose",
+      "Render",
+      "Cloudflare Pages",
       "Kubernetes",
       "Helm",
       "Terraform",

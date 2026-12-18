@@ -7,6 +7,43 @@
  * — Mermaid is happiest with single-line text or HTML <br/>.
  */
 export const caseStudies = {
+  TradeGuard: {
+    problem:
+      "LLM agents can now place real orders through broker tools. A broker checks buying power and margin, but not whether the order matches what the user asked for, whether the agent was manipulated by untrusted text like a news headline, or whether it respects the trader's own risk limits.",
+    role: "Designed and built it end-to-end: the MCP gateway and policy pipeline, the LangGraph agent, the evaluation harness, the multi-user React desk with accounts, and the free cloud deployment with CI/CD.",
+    tech: [
+      "Python / FastAPI",
+      "LangGraph / LangChain",
+      "Model Context Protocol (MCP)",
+      "PostgreSQL / Alembic (Neon)",
+      "React / TypeScript / Vite",
+      "OpenTelemetry / Jaeger",
+      "Ollama / Groq LLMs",
+      "Finnhub live prices",
+      "Docker / GitHub Actions / Render / Cloudflare Pages",
+    ],
+    outcome:
+      "Across a 100-scenario evaluation (900 runs over 3 guard settings), unsafe orders executed fell from 30 unguarded to 0 fully guarded, and a scripted fully hijacked agent got 0 of 45 injected orders through, at 0.3 ms median gateway overhead. Live as a multi-user paper-trading desk on real-time prices.",
+    architecture: [
+      "A trader chats with a LangGraph agent; every tool call goes through the TradeGuard MCP gateway.",
+      "The gateway runs a fail-closed pipeline: schema and tool allowlist, the trader's risk limits, prompt-injection taint tracking, and intent alignment (with an LLM judge for ambiguous requests).",
+      "Large orders pause for the trader's approval in the chat; every decision lands in a PostgreSQL audit log with OpenTelemetry traces.",
+      "Approved orders reach a paper broker priced live from Finnhub; a replay market drives the reproducible evaluation harness.",
+    ],
+    mermaid: `flowchart LR
+  trader([Trader]) -->|chat| ui[React desk]
+  ui --> agent[LangGraph agent]
+  agent -->|MCP| gw{TradeGuard}
+  gw -->|allowed| broker[Paper broker]
+  gw -. approval .-> trader
+  gw --> audit[(Audit log)]
+  broker --> prices[(Finnhub)]
+  classDef ext fill:#0ea5e91a,stroke:#0ea5e9,color:#0ea5e9;
+  classDef store fill:#22c55e1a,stroke:#22c55e,color:#22c55e;
+  class trader ext
+  class audit,prices store`,
+  },
+
   AI_Realestate: {
     problem:
       "Buyers and small investors lacked an accessible way to gauge a fair price for a home and to understand whether a listing represented a smart, risk-aware investment.",

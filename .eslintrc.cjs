@@ -9,7 +9,7 @@ module.exports = {
     "plugin:react/jsx-runtime",
     "plugin:react-hooks/recommended",
   ],
-  ignorePatterns: ["dist", "node_modules", ".eslintrc.cjs"],
+  ignorePatterns: ["dist", "dist-robotics", "node_modules", ".eslintrc.cjs"],
   parserOptions: { ecmaVersion: "latest", sourceType: "module" },
   settings: { react: { version: "18.3" } },
   plugins: ["react-refresh"],

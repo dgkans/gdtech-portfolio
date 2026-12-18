@@ -17,6 +17,18 @@ import { resume, skillGroups } from "../data/resume";
 import { caseStudies } from "../data/caseStudies";
 
 const PROJECT_ALIASES = {
+  TradeGuard: [
+    "tradeguard",
+    "trade guard",
+    "trading agent",
+    "ai trading",
+    "mcp",
+    "model context protocol",
+    "langgraph",
+    "guardrail",
+    "prompt injection",
+    "agent safety",
+  ],
   AI_Realestate: [
     "ai_realestate",
     "ai real estate",
@@ -647,7 +659,7 @@ function offTopicAnswer(topic) {
   return {
     text:
       (topic ? `I can't help with ${topic} — ` : "") +
-      "I'm here to answer questions about Gaurav's background. Try asking about his projects (AI Real Estate, BlogSpace, AetherVault, E-Adoption Portal), his work at MOFSL, his ML/backend skills, education, or how to contact him.",
+      "I'm here to answer questions about Gaurav's background. Try asking about his projects (TradeGuard, AI Real Estate, BlogSpace, AetherVault, E-Adoption Portal), his work at MOFSL, his ML/backend skills, education, or how to contact him.",
     sources: [],
     follow: null,
   };
