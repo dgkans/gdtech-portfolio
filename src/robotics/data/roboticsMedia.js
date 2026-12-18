@@ -1,8 +1,8 @@
 import { withBase } from "../../lib/paths.js";
 
 /**
- * Central registry of robotics media. Files live in `public/robotics/media/`
- * and are served unhashed at `<base>/robotics/media/...`.
+ * Central registry of robotics media. Files live in `robotics/public/media/`
+ * and are served unhashed at `<base>/media/...`.
  *
  * Every entry is real project output copied from the project repositories.
  * `provenance` is shown next to the media so visitors know exactly what they
@@ -18,7 +18,7 @@ import { withBase } from "../../lib/paths.js";
  *   width/height: intrinsic size (prevents layout shift)
  *   paper: true for white-background matplotlib figures
  */
-const m = (path) => withBase(`robotics/media/${path}`);
+const m = (path) => withBase(`media/${path}`);
 
 export const roboticsMedia = {
   /* ------------------------------ RoboMotion ----------------------------- */

@@ -2,7 +2,8 @@
 @source "./";
 @source "../components/ThemeToggle.jsx";
 @source "../components/ChatBot.jsx";
-@source "../../robotics";
+@source "../../robotics/index.html";
+@source "../../robotics/projects";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

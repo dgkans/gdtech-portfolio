@@ -61,5 +61,6 @@ test("tell me more follows up on the last robotics project", () => {
 test("corpus is built from project data and links to robotics pages", () => {
   const corpus = buildRoboticsCorpus();
   assert.ok(corpus.length > 20);
-  assert.ok(corpus.every((c) => c.text && c.link && c.link.includes("robotics/")));
+  // Links stay on the robotics site: its home ("/#section") or a case study.
+  assert.ok(corpus.every((c) => c.text && c.link && /^\/(#|projects\/)/.test(c.link)), JSON.stringify(corpus.map((c) => c.link)));
 });

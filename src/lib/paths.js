@@ -1,6 +1,6 @@
 /**
- * URL helpers that respect Vite's deployment base (`/gdtech-portfolio/` on
- * GitHub Pages). Always build internal links and public-asset URLs through
+ * URL helpers that respect Vite's deployment base (`/` for the robotics site
+ * on Cloudflare Pages, `/gdtech-portfolio/` for the software site). Always build internal links and public-asset URLs through
  * these helpers so the site works under any base path.
  *
  * Guarded so the module can also be imported from Node unit tests, where
@@ -17,10 +17,12 @@ export function withBase(path = "") {
 }
 
 /**
- * Robotics routes only. The software and robotics portfolios are deliberately
- * not linked to each other; `tests/separation.test.js` enforces this.
+ * Robotics site routes. The robotics site is its own deployment (see
+ * vite.robotics.config.js), so its home is the base path itself. The software
+ * and robotics portfolios are not linked to each other; `tests/separation.test.js`
+ * enforces this.
  */
 export const routes = {
-  robotics: withBase("robotics/"),
-  roboticsProject: (slug) => withBase(`robotics/projects/${slug}/`),
+  robotics: withBase(""),
+  roboticsProject: (slug) => withBase(`projects/${slug}/`),
 };

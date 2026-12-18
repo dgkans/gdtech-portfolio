@@ -19,7 +19,7 @@ export const roboticsProfile = {
   /**
    * Résumé download. Only set this to a robotics-specific résumé file once one
    * exists (e.g. `withBase("Gaurav_Desai_Robotics_Resume.pdf")` with the PDF in
-   * `public/`). While null, no download button is rendered.
+   * `robotics/public/`). While null, no download button is rendered.
    */
   resumeUrl: null,
 

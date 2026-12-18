@@ -1,38 +1,12 @@
-import { existsSync, readdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { polishPersonaWithOpenAI } from "./server/personaOpenAI.js";
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
-
-/**
- * Multi-page build inputs. Every page is a real HTML file in `dist/`, so
- * GitHub Pages serves deep links (and refreshes) without a SPA 404 hack:
- *
- *   /                                   → index.html (software portfolio, default)
- *   /robotics/                          → robotics/index.html
- *   /robotics/projects/<slug>/          → robotics/projects/<slug>/index.html
- *
- * New robotics case studies are picked up automatically from
- * `robotics/projects/*\/index.html`.
+/*
+ * Software portfolio (GitHub Pages, /gdtech-portfolio/). The robotics
+ * portfolio is a separate site with its own config: vite.robotics.config.js.
  */
-function pageInputs() {
-  const inputs = {
-    main: resolve(ROOT, "index.html"),
-    robotics: resolve(ROOT, "robotics/index.html"),
-  };
-  const projectsDir = resolve(ROOT, "robotics/projects");
-  if (existsSync(projectsDir)) {
-    for (const slug of readdirSync(projectsDir)) {
-      const html = resolve(projectsDir, slug, "index.html");
-      if (existsSync(html)) inputs[`robotics-${slug}`] = html;
-    }
-  }
-  return inputs;
-}
 
 function personaDevApiPlugin(mode) {
   return {
@@ -126,10 +100,5 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss(), personaDevApiPlugin(mode)],
     base: "/gdtech-portfolio",
-    build: {
-      rollupOptions: {
-        input: pageInputs(),
-      },
-    },
   };
 });

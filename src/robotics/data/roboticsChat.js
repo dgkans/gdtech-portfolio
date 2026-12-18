@@ -9,8 +9,8 @@ import { withBase } from "../../lib/paths.js";
  * drift from what the page shows.
  */
 
-const home = (anchor) => withBase(`robotics/#${anchor}`);
-const caseStudy = (slug) => withBase(`robotics/projects/${slug}/`);
+const home = (anchor) => `${withBase("")}#${anchor}`;
+const caseStudy = (slug) => withBase(`projects/${slug}/`);
 
 export const roboticsSeedQuestions = [
   "Tell me about RoboMotion",
